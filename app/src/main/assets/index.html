@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Controle de Oficina</title>
+<meta name="claude:search" content="Aplicativo de celular para o dono de uma oficina mecânica controlar clientes, carros, ordens de serviço, status, mecânicos, financeiro e relatórios. Visual azul, em português do Brasil, com dados salvos no aparelho e backup.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f6fb;--sf:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--pr:#1d4ed8;--pr2:#dbeafe;--ok:#15803d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--sf:#131c2e;--tx:#e8eefc;--mu:#94a3b8;--bd:#233049;--pr:#3b82f6;--pr2:#1e3a8a;--ok:#4ade80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--sf:#131c2e;--tx:#e8eefc;--mu:#94a3b8;--bd:#233049;--pr:#3b82f6;--pr2:#1e3a8a;--ok:#4ade80;color-scheme:dark}
+*{box-sizing:border-box}html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--pr);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pr);z-index:10}
+header h1{font-size:19px;margin:0}header button{background:#ffffff33;color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:15px}
+main{padding:14px;max-width:640px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--sf);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:10px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:22px}nav button.on{color:var(--pr);font-weight:700}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px;display:grid;gap:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.muted{color:var(--mu);font-size:14px}.plate{font-weight:800;letter-spacing:1px;background:var(--pr2);color:var(--pr);padding:4px 10px;border-radius:8px;font-size:17px;text-decoration:none}
+.chip{border:0;color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+button,.btn{font:inherit}
+.btn,.acts button{background:var(--pr);color:#fff;border:0;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:600;text-align:center;text-decoration:none;display:inline-block}
+.btn.sec,.acts button.sec{background:var(--pr2);color:var(--pr)}.btn.wa{background:#16a34a}.btn.red{background:#dc2626}.btn.full{width:100%}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts>*{flex:1;min-width:110px;padding:11px 10px;font-size:15px}
+input,select,textarea{width:100%;font:inherit;padding:13px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx)}
+label{display:block;font-size:14px;color:var(--mu);margin:10px 0 4px}
+.filters{display:grid;gap:8px;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px}.kpi b{font-size:22px;display:block}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.pill{white-space:nowrap;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:999px;padding:8px 14px;font-size:14px}.pill.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+h2{font-size:18px;margin:18px 0 8px}.ok{color:var(--ok)}.err{color:#dc2626;font-size:14px;margin-top:4px}
+#ov,#ov2{position:fixed;inset:0;background:#0009;z-index:20;display:none;align-items:flex-end;justify-content:center}#ov2{z-index:60}#bs{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;overflow:auto;padding-top:env(safe-area-inset-top,0px)}.bh{display:flex;align-items:center;gap:12px;padding:12px 14px;font-size:18px}.item{display:block;width:100%;text-align:left;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:8px;font:inherit}.pk{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:13px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font:inherit}.pk.vz{color:var(--mu)}.card.tap{cursor:pointer}.os{font-weight:800;color:var(--pr);font-size:18px}.btn.big{display:block;width:100%;padding:17px;font-size:18px;min-height:58px;border-radius:14px}.it{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}.tot{font-size:24px;font-weight:800;color:var(--pr)}.acts button.red{background:#dc2626;color:#fff}
+#sh,#sh2{background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;justify-content:space-between;align-items:center}#sh h3,#sh2 h3{margin:0;font-size:19px}
+.st{display:block;width:100%;margin:8px 0;padding:16px;font-size:17px;border-radius:14px;border:0;color:#fff;font-weight:700;text-align:left}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;z-index:70;display:none;max-width:90%}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1px solid var(--bd);text-align:left;font-size:15px}td.n,th.n{text-align:right}
+@media print{header,nav,.acts,.filters,.noprint{display:none!important}body{background:#fff;color:#000;padding:0}.card,.kpi{border-color:#ccc}}
+</style>
+</head>
+<body>
+<header><h1>🔧 Controle de Oficina</h1><button onclick="ajustes()">⚙ Ajustes</button></header>
+<main id="m"></main>
+<nav id="nv"></nav>
+<div id="ov" onclick="if(event.target===this)fechar()"><div id="sh"></div></div>
+<div id="ov2" onclick="if(event.target===this)fechar()"><div id="sh2"></div></div>
+<div id="bs"></div>
+<div id="toast"></div>
+<script>
+const ST=[["Em execução","#2563eb"],["Aguardando peças","#d97706"],["Aguardando aprovação","#7c3aed"],["Aguardando pagamento","#dc2626"],["Pronto para retirada","#0d9488"],["Entregue","#64748b"]];
+const COR=Object.fromEntries(ST);
+const KEY="oficina_v1";
+const $=s=>document.querySelector(s);
+const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const dt=iso=>iso?new Date(iso).toLocaleDateString("pt-BR"):"";
+const uid=()=>Math.random().toString(36).slice(2,10);
+const hoje=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const mes1=()=>hoje().slice(0,8)+"01";
+const pl=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+function vazio(){return{clientes:[],carros:[],servicos:[],mecs:[]}}
+const nz=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),dg=s=>String(s||"").replace(/\D/g,"");
+const casa=(x,q)=>{const n=nz(q).trim(),d=dg(q);return !n||nz(x.nome).includes(n)||(!!d&&dg(x.cpf).includes(d))};
+const padrao=m=>/^m[123]$/.test(m.id)&&/^Mecânico [123]$/.test(m.nome)&&!m.tel&&m.ativo===undefined;
+function norm(d){const ps=d.mecs.filter(padrao).map(m=>m.id);d.mecs=d.mecs.filter(m=>!ps.includes(m.id)||d.servicos.some(s=>s.mecId===m.id));d.mecs.forEach(m=>{if(m.ativo===undefined)m.ativo=!ps.includes(m.id);if(m.cpf===undefined)m.cpf=""});d.clientes.forEach(k=>{if(k.cpf===undefined)k.cpf=""});if(d.numv!==2){d.servicos.slice().sort((a,b)=>String(a.criado).localeCompare(String(b.criado))).forEach((s,i)=>s.num=i+1);d.seq=d.servicos.length+1;d.numv=2}let mx=Math.max(0,(d.seq||1)-1,...d.servicos.map(s=>s.num||0));d.servicos.slice().sort((a,b)=>String(a.criado).localeCompare(String(b.criado))).forEach(s=>{if(!s.num)s.num=++mx});d.seq=mx+1;d.servicos.forEach(s=>{if(!s.itens)s.itens=[{desc:s.desc||"",qtd:1,vu:+s.valor||0}]});return d}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&d.servicos&&d.mecs)return norm(d)}}catch(x){}return vazio()}
+let D=load();save();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(x){toast("Não foi possível salvar neste aparelho")}}
+function toast(t){const o=$("#toast");o.textContent=t;o.style.display="block";clearTimeout(o._t);o._t=setTimeout(()=>o.style.display="none",2600)}
+const cli=id=>D.clientes.find(x=>x.id===id),car=id=>D.carros.find(x=>x.id===id),mec=id=>D.mecs.find(x=>x.id===id)||{nome:"—"};
+let V={tab:"inicio",fs:"",fm:"",q:"",de:mes1(),ate:hoje(),cq:""};
+const TABS=[["inicio","📋","Início"],["novo","➕","Novo"],["clientes","👥","Clientes"],["fin","💰","Financeiro"],["mec","👨‍🔧","Mecânicos"],["rel","📊","Relatório"]];
+function go(t){V.tab=t;draw()}
+function draw(){
+ $("#nv").innerHTML=TABS.map(t=>`<button class="${V.tab===t[0]?"on":""}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join("");
+ ({inicio:vInicio,novo:()=>formServ(),clientes:vClientes,mec:vMec,fin:vFin,rel:vRel})[V.tab]();window.scrollTo(0,0)}
+let TOP=false,CB=null,BO=null,SF={},CF="";const ER=m=>{$((TOP?"#sh2":"#sh")+" .err").textContent=m};
+function abrir(t,h){const o=TOP?"2":"";$("#sh"+o).innerHTML=`<div class="top"><h3>${t}</h3><button class="btn sec" onclick="fechar()">Fechar</button></div>${h}`;$("#ov"+o).style.display="flex"}
+function fechar(){if(TOP){$("#ov2").style.display="none";TOP=false}else $("#ov").style.display="none";CB=null}
+/* ---------- Início ---------- */
+function vInicio(){
+ $("#m").innerHTML=`<div class="filters"><input id="q" placeholder="🔍 Buscar por nº da OS, placa ou cliente" value="${e(V.q)}" oninput="V.q=this.value;lista()">
+ <div class="pills" id="pf"></div><div class="pills" id="pm"></div></div><div id="ls"></div>`;
+ pills();lista()}
+function pills(){
+ $("#pf").innerHTML=[["","Todos"],...ST.slice(0,5).map(s=>[s[0],s[0]])].map(s=>`<button class="pill ${V.fs===s[0]?"on":""}" onclick="V.fs='${s[0]}';pills();lista()">${s[1]}</button>`).join("");
+ $("#pm").innerHTML=`<button class="pk ${V.fm?"":"vz"}" onclick="pickMec('ini')">👨‍🔧 ${e(mecTxt())}<span>›</span></button>`}
+function lista(){
+ const q=V.q.toLowerCase().trim(),qp=pl(q);
+ const L=D.servicos.filter(s=>(s.status!=="Entregue"||q)&&(!V.fs||s.status===V.fs)&&(!V.fm||s.mecId===V.fm)&&(!q||(()=>{const c=car(s.carroId),k=c&&cli(c.clienteId);return (x=>/^\d+$/.test(x)&&+x===s.num)(q.replace(/^(os|#)\s*/,"").trim())||(qp&&c&&c.placa.includes(qp))||(k&&k.nome.toLowerCase().includes(q))})())).sort((a,b)=>b.criado.localeCompare(a.criado));
+ $("#ls").innerHTML=L.length?L.map(card).join(""):`<p class="muted" style="text-align:center;margin-top:30px">Nenhum serviço em andamento.</p>`}
+function msg(s){const c=car(s.carroId),k=cli(c.clienteId);
+ let t=`Olá, ${k.nome}! OS nº ${nos(s.num)}: seu ${c.modelo} placa ${c.placa} está com o status: ${s.status}.`;
+ if(s.status==="Aguardando aprovação")t+=` Serviços: ${s.itens.map(i=>`${i.desc} (${Number(i.qtd).toLocaleString("pt-BR")} x ${R(i.vu)})`).join("; ")}. Valor total da mão de obra: ${R(s.valor)}. Podemos prosseguir?`;return t}
+function wa(s){const c=car(s.carroId),k=cli(c.clienteId);let n=(k.tel||"").replace(/\D/g,"");if(!n)return"";if(n.length<=11)n="55"+n;return`https://wa.me/${n}?text=${encodeURIComponent(msg(s))}`}
+function card(s){
+ const c=car(s.carroId);
+ return`<div class="card tap" onclick="det('${s.id}')"><div class="row"><span><span class="os">OS ${nos(s.num)}</span> <span class="plate">${e(c.placa)}</span></span><span class="chip" style="background:${COR[s.status]}">${s.status}</span></div><div><b>${e(c.modelo)}</b></div><div class="muted">${e(itTxt(s))}</div><div class="muted">👨‍🔧 ${e(mec(s.mecId).nome)}</div></div>`}
+function stSheet(id){abrir("Mudar status",ST.map(s=>`<button class="st" style="background:${s[1]}" onclick="setSt('${id}','${s[0]}')">${s[0]}</button>`).join(""))}
+function setSt(id,st){const s=D.servicos.find(x=>x.id===id);s.status=st;save();draw();det(id);toast("Status: "+st)}
+let IT=[],IE=-1;
+const nos=n=>String(n).padStart(4,"0");
+const nm=v=>{const x=parseFloat(String(v).replace(",","."));return isNaN(x)?NaN:x};
+const subIt=i=>{const q=nm(i.qtd),u=nm(i.vu);return(isNaN(q)||isNaN(u))?0:Math.round(q*u*100)/100};
+const itTxt=s=>{const a=s.itens||[];return(a[0]?a[0].desc:s.desc)+(a.length>1?" +"+(a.length-1):"")};
+const listaIt=s=>`<div style="margin:6px 0"><b>Serviços</b>${s.itens.map((i,k)=>`<div class="row" style="border-bottom:1px solid var(--bd);padding:6px 0"><span>${k+1}. ${e(i.desc)}<br><span class="muted">${Number(i.qtd).toLocaleString("pt-BR")} × ${R(i.vu)}</span></span><b>${R(subIt(i))}</b></div>`).join("")}</div>`;
+function renderIts(){
+ $("#its").innerHTML=IT.length?IT.map((i,k)=>`<div class="it"><div class="row"><b>${k+1}. ${e(i.desc)}</b><b>${R(subIt(i))}</b></div><div class="muted">${Number(i.qtd).toLocaleString("pt-BR")} × ${R(i.vu)}</div><div class="acts" style="margin-top:8px"><button type="button" class="sec" onclick="itEdit(${k})">Editar</button><button type="button" class="red" onclick="itDel(${k})">Remover</button></div></div>`).join(""):`<p class="muted">Nenhum serviço adicionado ainda.</p>`;totIts()}
+function itLimpa(){$("#idesc").value="";$("#iq").value="1";$("#iv").value="";$("#iok").textContent="Adicionar";$("#ic").style.display="none";IE=-1}
+function itOk(){
+ const d=$("#idesc").value.trim(),q=nm($("#iq").value),v=nm($("#iv").value);
+ if(!d||!(q>0)||isNaN(v)||v<0){$("#ier").textContent="Preencha descrição, quantidade e valor unitário.";return}
+ $("#ier").textContent="";const it={desc:d,qtd:q,vu:v};
+ if(IE>=0)IT[IE]=it;else IT.push(it);
+ itLimpa();renderIts();$("#idesc").focus()}
+function itEdit(k){const i=IT[k];IE=k;$("#idesc").value=i.desc;$("#iq").value=i.qtd;$("#iv").value=i.vu;$("#iok").textContent="Salvar item";$("#ic").style.display="";$("#ier").textContent="";$("#idesc").scrollIntoView({block:"center"});$("#idesc").focus()}
+function itCancel(){itLimpa();$("#ier").textContent=""}
+function totIts(){$("#tt").textContent=R(IT.reduce((t,i)=>t+subIt(i),0))}
+
+function itDel(k){IT.splice(k,1);if(IE===k)itLimpa();else if(IE>k)IE--;renderIts()}
+const kmTxt=s=>s.km!=null?Number(s.km).toLocaleString("pt-BR")+" km":"não informado";
+const vl=s=>s.pago&&s.pagoValor!=null?s.pagoValor:s.valor;
+function det(id){
+ const s=D.servicos.find(x=>x.id===id),c=car(s.carroId),k=cli(c.clienteId),u=wa(s);
+ abrir("Detalhes da OS",`<div class="row" style="margin:10px 0"><span class="os" style="font-size:30px">OS ${nos(s.num)}</span><button class="chip" style="background:${COR[s.status]};font-size:16px" onclick="stSheet('${s.id}')">${s.status} ▾</button></div>
+ <div class="card"><div class="row"><a class="plate" href="#" onclick="hist('${c.id}');return false">${e(c.placa)}</a><b>${e(c.modelo)} ${e(c.ano)}</b></div><div class="muted">${e(c.cor)}</div>
+ <div>👤 ${e(k.nome)}${k.tel?" · "+e(k.tel):""}</div><div>KM do veículo: <b>${kmTxt(s)}</b></div>${listaIt(s)}<div>👨‍🔧 ${e(mec(s.mecId).nome)}</div>
+ <div class="muted">Aberta em ${dt(s.criado)}</div><div class="row"><span><b>Total da OS</b></span><span class="tot">${R(s.valor)}</span></div>
+ ${s.pago?`<div class="ok"><b>✔ Pago:</b> ${R(vl(s))} em ${dt(s.pagoEm)}${s.forma?" · "+e(s.forma):""}</div>`:`<div class="muted">Pagamento pendente</div>`}</div>
+ <div style="display:grid;gap:10px"><button class="btn sec big" onclick="formServ('${s.id}')">✏️ Editar</button>
+ ${u?`<a class="btn wa big" href="${u}" target="_blank" rel="noopener">💬 Avisar cliente</a>`:`<button class="btn wa big" onclick="toast('Cliente sem telefone cadastrado')">💬 Avisar cliente</button>`}
+ ${s.pago?`<button class="btn sec big" onclick="conf(this,()=>despagar('${s.id}'))">Desfazer pagamento</button>`:`<button class="btn big" onclick="receber('${s.id}')">💵 Receber</button>`}</div>`)}
+function receber(id){
+ const s=D.servicos.find(x=>x.id===id);
+ abrir("Receber · OS "+nos(s.num),`<label>Valor recebido (R$)</label><input id="rv" type="number" inputmode="decimal" step="0.01" min="0" value="${s.valor}"><label>Data do pagamento</label><input id="rd" type="date" value="${hoje()}"><label>Forma de pagamento</label><select id="rf">${["Dinheiro","Pix","Cartão de débito","Cartão de crédito","Transferência","Outro"].map(f=>`<option>${f}</option>`).join("")}</select><div class="err"></div><div style="display:grid;gap:10px;margin-top:14px"><button class="btn big" onclick="okReceber('${id}')">Confirmar recebimento</button><button class="btn sec big" onclick="det('${id}')">Voltar</button></div>`)}
+function okReceber(id){
+ const s=D.servicos.find(x=>x.id===id),v=parseFloat($("#rv").value),d=$("#rd").value;
+ if(isNaN(v)||v<0)return ER("Informe o valor recebido.");if(!d)return ER("Informe a data do pagamento.");
+ s.pago=true;s.pagoValor=v;s.pagoEm=new Date(d+"T12:00:00").toISOString();s.forma=$("#rf").value;
+ if(s.status==="Aguardando pagamento")s.status="Pronto para retirada";
+ save();draw();det(id);toast("Pagamento registrado")}
+function despagar(id){const s=D.servicos.find(x=>x.id===id);s.pago=false;s.pagoEm=null;s.pagoValor=null;s.forma=null;save();draw();det(id);toast("Pagamento desfeito")}
+/* ---------- Serviço ---------- */
+function formServ(id,placa){
+ const s=id?D.servicos.find(x=>x.id===id):null,c=s?car(s.carroId):(placa?D.carros.find(x=>x.placa===pl(placa)):null);SF={cli:c?c.clienteId:"",mec:s?s.mecId:""};IT=s&&s.itens?s.itens.map(i=>({desc:i.desc,qtd:+i.qtd,vu:+i.vu})):[];IE=-1;
+ const h=`<div class="${id?"":"card"}" style="${id?"":"display:block"}">${s?`<div class="os">OS nº ${nos(s.num)}</div>`:`<div class="muted">O número da OS é gerado automaticamente.</div>`}<label>Cliente</label><button type="button" id="pc" class="pk" onclick="pickCliServ()"></button><label>Carro (digite a placa)</label><input id="sp" list="pls" autocapitalize="characters" value="${e(c?c.placa:placa||"")}" oninput="achaCarro()" ${s?"":""}>
+ <datalist id="pls"></datalist><div id="ci" class="muted" style="margin-top:6px"></div>
+ <label>KM do veículo *</label><input id="sk" type="number" inputmode="numeric" min="0" step="1" value="${s&&s.km!=null?s.km:""}"><label>Serviços da OS *</label><div class="it"><label style="margin-top:0">Descrição</label><input id="idesc" placeholder="Ex.: Troca de óleo"><div class="two"><div><label>Quantidade</label><input id="iq" type="number" inputmode="decimal" step="any" min="0" value="1"></div><div><label>Valor unitário (R$)</label><input id="iv" type="number" inputmode="decimal" step="0.01" min="0"></div></div><div id="ier" class="err"></div><div class="acts" style="margin-top:10px"><button type="button" id="iok" onclick="itOk()">Adicionar</button><button type="button" id="ic" class="sec" style="display:none" onclick="itCancel()">Cancelar</button></div></div><div id="its"></div><div class="row" style="margin:14px 0 4px"><span><b>Total da OS</b></span><span class="tot" id="tt"></span></div>
+ <label>Mecânico responsável</label><button type="button" id="pmc" class="pk" onclick="pickMecServ()"></button>
+ <div class="two" style="grid-template-columns:1fr">
+ <div><label>Status</label><select id="ss">${ST.map(x=>`<option ${(s?s.status:"Em execução")===x[0]?"selected":""}>${x[0]}</option>`).join("")}</select></div></div>
+ <div id="er" class="err"></div><div class="acts" style="margin-top:14px"><button class="full" onclick="salvaServ('${id||""}')">${id?"Salvar":"Criar serviço"}</button>
+ ${id?`<button class="red" id="dx" onclick="conf(this,()=>{D.servicos=D.servicos.filter(x=>x.id!=='${id}');save();fechar();draw()})">Excluir</button>`:""}</div></div>`;
+ if(id)abrir("Editar serviço",h);else $("#m").innerHTML=h;refMec();refCli();renderIts();
+ achaCarro()}
+function achaCarro(){const p=pl($("#sp").value),c=D.carros.find(x=>x.placa===p),o=$("#ci");if(c&&c.clienteId!==SF.cli){SF.cli=c.clienteId;refPc()}
+ o.innerHTML=c?`✔ ${e(c.modelo)} ${e(c.ano)} · ${e((cli(c.clienteId)||{}).nome)}`:(p?`Carro não cadastrado. <a href="#" onclick="formCarro('','${p}','${SF.cli||""}');return false">Cadastrar agora</a>`:"")}
+function salvaServ(id){
+ const c=D.carros.find(x=>x.placa===pl($("#sp").value)),itens=IT.map(i=>({desc:i.desc.trim(),qtd:nm(i.qtd),vu:nm(i.vu)}));
+ const er=m=>$("#er").textContent=m;
+ if(!c)return er("Informe uma placa de carro já cadastrado.");if($("#idesc").value.trim()||$("#iv").value.trim())return er("Toque em Adicionar para lançar o serviço digitado.");if(!itens.length)return er("Adicione pelo menos 1 serviço.");if(itens.some(i=>!i.desc||!(i.qtd>0)||isNaN(i.vu)||i.vu<0))return er("Preencha descrição, quantidade e valor de todos os serviços.");if(!SF.mec)return er("Escolha o mecânico responsável.");const kr=$("#sk").value.trim(),old=id?D.servicos.find(x=>x.id===id):null,kn=kr===""?null:Math.round(+kr);if(kn===null?(!old||old.km!=null):(isNaN(kn)||kn<0))return er("Informe o KM do veículo.");
+ const o={carroId:c.id,desc:itens.map(i=>i.desc).join("; "),itens,mecId:SF.mec,valor:Math.round(itens.reduce((t,i)=>t+i.qtd*i.vu,0)*100)/100,status:$("#ss").value,km:kn};
+ if(id)Object.assign(D.servicos.find(x=>x.id===id),o);else D.servicos.push({id:uid(),criado:new Date().toISOString(),pago:false,pagoEm:null,num:D.seq++,...o});
+ save();fechar();toast(id?"Serviço atualizado":"Serviço criado");go("inicio")}
+function conf(b,fn){if(b.dataset.c){fn();return}b.dataset.c=1;b.textContent="Toque de novo para confirmar"}
+/* ---------- Clientes e carros ---------- */
+function vClientes(){
+ $("#m").innerHTML=`<div class="acts" style="margin-bottom:10px"><button onclick="formCli()">+ Cliente</button><button class="sec" onclick="formCarro()">+ Carro</button></div>
+ <input id="cq" placeholder="🔍 Buscar cliente ou placa" value="${e(V.cq)}" oninput="V.cq=this.value;lCli()" style="margin-bottom:12px"><div id="lc"></div>`;lCli()}
+function lCli(){
+ const q=V.cq.toLowerCase().trim(),qp=pl(q);
+ const L=D.clientes.filter(k=>!q||k.nome.toLowerCase().includes(q)||(qp&&D.carros.some(c=>c.clienteId===k.id&&c.placa.includes(qp)))).sort((a,b)=>a.nome.localeCompare(b.nome));
+ $("#lc").innerHTML=L.length?L.map(k=>`<div class="card"><div class="row"><b>${e(k.nome)}</b><button class="btn sec" style="padding:8px 12px" onclick="formCli('${k.id}')">Editar</button></div>
+ <div class="muted">${e(k.tel)} ${k.cpf?"· CPF "+e(k.cpf):""} ${k.email?"· "+e(k.email):""}</div>${k.end?`<div class="muted">${e(k.end)}</div>`:""}
+ ${D.carros.filter(c=>c.clienteId===k.id).map(c=>`<div class="row" style="border-top:1px solid var(--bd);padding-top:6px"><a class="plate" href="#" onclick="hist('${c.id}');return false">${e(c.placa)}</a><span>${e(c.modelo)} ${e(c.ano)} ${e(c.cor)}</span><button class="btn sec" style="padding:6px 10px" onclick="formCarro('${c.id}')">✎</button></div>`).join("")}</div>`).join(""):`<p class="muted" style="text-align:center;margin-top:30px">Nenhum cliente cadastrado.</p>`}
+function formCli(id){
+ const k=id?cli(id):{};
+ const f=(i,l,v,t="text")=>`<label>${l}</label><input id="${i}" type="${t}" value="${e(v)}">`;
+ abrir(id?"Editar cliente":"Novo cliente",f("kn","Nome *",k.nome||"")+f("kt","Telefone / WhatsApp",k.tel||"","tel")+f("kc","CPF",k.cpf||"")+f("ke","E-mail",k.email||"","email")+f("kd","Endereço",k.end||"")+
+ `<div id="er" class="err"></div><div class="acts" style="margin-top:14px"><button onclick="salvaCli('${id||""}')">Salvar</button>${id?`<button class="red" onclick="conf(this,()=>delCli('${id}'))">Excluir</button>`:""}</div>`)}
+function salvaCli(id){
+ const n=$("#kn").value.trim();if(!n)return ER("Informe o nome.");
+ const o={nome:n,tel:$("#kt").value.trim(),cpf:$("#kc").value.trim(),email:$("#ke").value.trim(),end:$("#kd").value.trim()};
+ let nid=id;if(id)Object.assign(cli(id),o);else{nid=uid();D.clientes.push({id:nid,...o})}save();const f=CB;CB=null;fechar();f?f(nid):draw()}
+function delCli(id){if(D.carros.some(c=>c.clienteId===id)){ER("Remova ou transfira os carros deste cliente primeiro.");return}D.clientes=D.clientes.filter(x=>x.id!==id);save();fechar();draw()}
+function formCarro(id,placa,cid){
+ 
+ const c=id?car(id):{};CF=c.clienteId||cid||"";
+ abrir(id?"Editar carro":"Novo carro",`<label>Placa * (única)</label><input id="cp" autocapitalize="characters" value="${e(c.placa||placa||"")}">
+ <label>Modelo</label><input id="cm" value="${e(c.modelo||"")}"><div class="two"><div><label>Ano</label><input id="ca" inputmode="numeric" value="${e(c.ano||"")}"></div><div><label>Cor</label><input id="cc" value="${e(c.cor||"")}"></div></div>
+ <label>Cliente dono *</label><button type="button" id="cpk" class="pk${CF?"":" vz"}" onclick="buscar({tipo:'cli',titulo:'Escolher cliente',ok:i=>{CF=i;refCpk()}})">${CF?e(cli(CF).nome):"Toque para escolher o cliente"}<span>›</span></button>
+ <div id="er" class="err"></div><div class="acts" style="margin-top:14px"><button onclick="salvaCarro('${id||""}')">Salvar</button>${id?`<button class="red" onclick="conf(this,()=>delCarro('${id}'))">Excluir</button>`:""}</div>`)}
+function salvaCarro(id){
+ const p=pl($("#cp").value),er=ER;
+ if(!p)return er("A placa é obrigatória.");if(!CF)return er("Escolha o cliente dono do carro.");if(D.carros.some(c=>c.placa===p&&c.id!==id))return er("Já existe um carro com esta placa.");
+ const o={placa:p,modelo:$("#cm").value.trim(),ano:$("#ca").value.trim(),cor:$("#cc").value.trim(),clienteId:CF};
+ if(id)Object.assign(car(id),o);else D.carros.push({id:uid(),...o});
+ save();fechar();draw();if(V.tab==="novo")formServ(null,p)}
+function delCarro(id){if(D.servicos.some(s=>s.carroId===id)){ER("Este carro tem serviços no histórico e não pode ser excluído.");return}D.carros=D.carros.filter(x=>x.id!==id);save();fechar();draw()}
+function hist(id){
+ const c=car(id),k=cli(c.clienteId),L=D.servicos.filter(s=>s.carroId===id).sort((a,b)=>b.criado.localeCompare(a.criado));
+ abrir("Histórico · "+e(c.placa),`<p><b>${e(c.modelo)}</b> ${e(c.ano)} ${e(c.cor)}<br><span class="muted">${e(k.nome)} ${e(k.tel)}</span></p>
+ ${L.length?L.map(s=>`<div class="card tap" onclick="det('${s.id}')"><div class="row"><span><span class="os">OS ${nos(s.num)}</span> · ${dt(s.criado)}</span><span class="chip" style="background:${COR[s.status]}">${s.status}</span></div><div>${e(s.desc)}</div><div class="muted">KM: ${kmTxt(s)}</div><div class="row muted"><span>👨‍🔧 ${e(mec(s.mecId).nome)}</span><b>${R(s.valor)} ${s.pago?"✔ pago":""}</b></div></div>`).join(""):`<p class="muted">Nenhum serviço neste carro.</p>`}
+ <button class="btn full" onclick="fechar();V.tab='novo';draw();$('#sp').value='${c.placa}';achaCarro()">+ Novo serviço neste carro</button>`)}
+/* ---------- Financeiro ---------- */
+function periodo(f){return`<div class="noprint" style="margin-bottom:12px"><div class="two"><div><label>De</label><input type="date" value="${V.de}" onchange="V.de=this.value;${f}()"></div><div><label>Até</label><input type="date" value="${V.ate}" onchange="V.ate=this.value;${f}()"></div></div><label>Mecânico</label><button class="pk ${V.fm?"":"vz"}" onclick="pickMec('${f}')">👨‍🔧 ${e(mecTxt())}<span>›</span></button></div>`}
+const dia=iso=>{if(!iso)return"";const d=new Date(iso);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const noPer=iso=>{const x=dia(iso);return x&&x>=V.de&&x<=V.ate};
+function vFin(){
+ const rec=D.servicos.filter(s=>s.status==="Aguardando pagamento"&&!s.pago&&(!V.fm||s.mecId===V.fm)),pg=D.servicos.filter(s=>s.pago&&noPer(s.pagoEm)&&(!V.fm||s.mecId===V.fm)).sort((a,b)=>b.pagoEm.localeCompare(a.pagoEm));
+ const tot=a=>a.reduce((t,s)=>t+vl(s),0),row=s=>{const c=car(s.carroId);return`<div class="card tap" onclick="det('${s.id}')"><div class="row"><span><span class="os">OS ${nos(s.num)}</span> <span class="plate" style="font-size:14px">${e(c.placa)}</span> ${e(c.modelo)}</span><b>${R(vl(s))}</b></div><div class="muted">${e(s.desc)} · ${e(mec(s.mecId).nome)}</div>`};
+ $("#m").innerHTML=periodo("vFin")+`<div class="two"><div class="kpi"><span class="muted">A receber</span><b style="color:#dc2626">${R(tot(rec))}</b></div><div class="kpi"><span class="muted">Recebido no período</span><b class="ok">${R(tot(pg))}</b></div></div>
+ <h2>Recebido por mecânico</h2><div class="card">${D.mecs.filter(m=>(m.ativo!==false||pg.some(s=>s.mecId===m.id))&&(!V.fm||m.id===V.fm)).map(m=>`<div class="row"><span>${e(m.nome)}${m.ativo===false?" (inativo)":""}</span><b>${R(tot(pg.filter(s=>s.mecId===m.id)))}</b></div>`).join("")||"<span class='muted'>Nenhum mecânico.</span>"}</div>
+ <h2>A receber (aguardando pagamento)</h2>${rec.length?rec.map(s=>row(s)+"</div>").join(""):`<p class="muted">Nada a receber.</p>`}
+ <h2>Serviços pagos</h2>${pg.length?pg.map(s=>row(s)+`<div class="muted">Pago em ${dt(s.pagoEm)}${s.forma?" · "+e(s.forma):""}</div></div>`).join(""):`<p class="muted">Nenhum pagamento no período.</p>`}`}
+/* ---------- Relatório ---------- */
+function relDados(){const L=D.servicos.filter(s=>noPer(s.criado)&&(!V.fm||s.mecId===V.fm));return{L,por:D.mecs.filter(m=>(m.ativo!==false||L.some(s=>s.mecId===m.id))&&(!V.fm||m.id===V.fm)).map(m=>{const x=L.filter(s=>s.mecId===m.id);return{n:m.nome+(m.ativo===false?" (inativo)":""),q:x.length,v:x.reduce((t,s)=>t+s.valor,0)}})}}
+function vRel(){
+ const{L,por}=relDados(),T=por.reduce((t,x)=>t+x.v,0);
+ $("#m").innerHTML=periodo("vRel")+`<div class="card"><b>Relatório de ${dt(V.de+"T12:00")} a ${dt(V.ate+"T12:00")}</b><table><tr><th>Mecânico</th><th class="n">Serviços</th><th class="n">Mão de obra</th></tr>
+ ${por.map(x=>`<tr><td>${e(x.n)}</td><td class="n">${x.q}</td><td class="n">${R(x.v)}</td></tr>`).join("")}<tr><td><b>Total</b></td><td class="n"><b>${L.length}</b></td><td class="n"><b>${R(T)}</b></td></tr></table></div>
+ <div class="card"><b>Serviços do período</b>${L.map(s=>{const c=car(s.carroId);return`<div class="row muted"><span><b>OS ${nos(s.num)}</b> · ${dt(s.criado)} ${e(c.placa)} · KM: ${kmTxt(s)} · ${e(s.desc)}</span><span>${R(s.valor)}</span></div>`}).join("")||"<span class='muted'>Nenhum serviço.</span>"}</div>
+ <div class="acts noprint"><button onclick="baixaCsv()">Salvar relatório (CSV)</button></div>`}
+async function salvaArq(nome,dados){if(window.Android&&Android.salvar){Android.salvar(nome,dados);return true}try{const d=await claude.use("downloads");if(!d){toast("Salvar arquivo não está disponível aqui");return false}await d.save({filename:nome,data:dados});return true}catch(x){if(!x||x.code!=="declined")toast("Não foi possível salvar o arquivo");return false}}
+function baixaCsv(){const{L}=relDados(),q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const rows=[["OS","Data","Placa","KM","Modelo","Cliente","Serviço","Mecânico","Status","Mão de obra","Pago"],...L.map(s=>{const c=car(s.carroId);return[nos(s.num),dt(s.criado),c.placa,s.km!=null?s.km:"não informado",c.modelo,cli(c.clienteId).nome,s.desc,mec(s.mecId).nome,s.status,String(s.valor).replace(".",","),s.pago?"Sim":"Não"]})];
+ salvaArq("relatorio-oficina-"+hoje()+".csv","\uFEFF"+rows.map(r=>r.map(q).join(";")).join("\n"))}
+/* ---------- Ajustes ---------- */
+function ajustes(){
+ abrir("Ajustes",`<h2 style="margin-top:8px">Backup dos dados</h2>
+ 
+ <div class="acts"><button onclick="exporta()">Exportar backup</button><button class="sec" onclick="$('#imp').click()">Importar backup</button></div>
+ <input id="imp" type="file" accept=".json,application/json" style="display:none" onchange="importa(this.files[0])"><div id="bk" class="muted" style="margin-top:8px"></div>`)}
+/* ---------- Mecânicos e busca ---------- */
+function vMec(){
+ $("#m").innerHTML=`<div class="acts" style="margin-bottom:10px"><button onclick="formMec()">+ Mecânico</button></div><input id="mq" placeholder="🔍 Buscar por nome ou CPF" value="${e(V.mq||"")}" oninput="V.mq=this.value;lMec()" style="margin-bottom:10px"><div class="pills" style="margin-bottom:10px">${[["","Todos"],["a","Ativos"],["i","Inativos"]].map(x=>`<button class="pill ${(V.mf||"")===x[0]?"on":""}" onclick="V.mf='${x[0]}';vMec()">${x[1]}</button>`).join("")}</div><div id="lm"></div>`;lMec()}
+function lMec(){
+ const L=D.mecs.filter(m=>casa(m,V.mq||"")&&(!V.mf||(V.mf==="a")===(m.ativo!==false))).sort((a,b)=>a.nome.localeCompare(b.nome));
+ $("#lm").innerHTML=L.length?L.map(m=>{const i=m.ativo===false;return`<div class="card" style="${i?"opacity:.75":""}"><div class="row"><b>${e(m.nome)}</b><span class="chip" style="background:${i?"#64748b":"#16a34a"}">${i?"Inativo":"Ativo"}</span></div><div class="muted">CPF: ${e(m.cpf||"—")} · ${e(m.tel||"sem telefone")}</div><div class="acts"><button class="sec" onclick="formMec('${m.id}')">Editar</button><button class="${i?"":"red"}" onclick="togMec('${m.id}')">${i?"Reativar":"Inativar"}</button></div></div>`}).join(""):`<p class="muted" style="text-align:center;margin-top:30px">Nenhum mecânico cadastrado.</p>`}
+function togMec(id){const m=D.mecs.find(x=>x.id===id);m.ativo=m.ativo===false;save();vMec();toast(m.ativo?"Mecânico reativado":"Mecânico inativado")}
+function formMec(id){
+ const m=id?D.mecs.find(x=>x.id===id):{ativo:true};
+ const f=(i,l,v,t="text")=>`<label>${l}</label><input id="${i}" type="${t}" value="${e(v)}">`;
+ abrir(id?"Editar mecânico":"Novo mecânico",f("mn","Nome *",m.nome||"")+f("mc","CPF",m.cpf||"")+f("mt","Telefone",m.tel||"","tel")+`<label>Situação</label><select id="ms"><option value="1" ${m.ativo!==false?"selected":""}>Ativo</option><option value="0" ${m.ativo===false?"selected":""}>Inativo</option></select><div class="err"></div><div class="acts" style="margin-top:14px"><button onclick="salvaMec('${id||""}')">Salvar</button></div>`)}
+function salvaMec(id){
+ const n=$("#mn").value.trim(),cpf=$("#mc").value.trim();
+ if(!n)return ER("Informe o nome.");
+ if(dg(cpf)&&D.mecs.some(m=>m.id!==id&&dg(m.cpf)===dg(cpf)))return ER("Já existe um mecânico com este CPF.");
+ const o={nome:n,cpf,tel:$("#mt").value.trim(),ativo:$("#ms").value==="1"};
+ let nid=id;if(id)Object.assign(D.mecs.find(x=>x.id===id),o);else{nid=uid();D.mecs.push({id:nid,...o})}
+ save();const f=CB;CB=null;fechar();f?f(nid):draw()}
+function mecTxt(){return V.fm?mec(V.fm).nome:"Todos os mecânicos"}
+function pickMec(f){buscar({tipo:"mec",titulo:"Filtrar por mecânico",todos:"Todos os mecânicos",ok:id=>{V.fm=id;if(f==="ini"){pills();lista()}else{({vFin,vRel})[f]()}}})}
+function pickCliServ(){buscar({tipo:"cli",titulo:"Escolher cliente",ok:id=>{SF.cli=id;refCli()}})}
+function pickMecServ(){buscar({tipo:"mec",titulo:"Escolher mecânico",ativos:true,ok:id=>{SF.mec=id;refMec()}})}
+function refPc(){const k=cli(SF.cli);$("#pc").className="pk"+(k?"":" vz");$("#pc").innerHTML=(k?e(k.nome):"Toque para escolher o cliente")+"<span>›</span>"}
+function refMec(){const m=D.mecs.find(x=>x.id===SF.mec);$("#pmc").className="pk"+(m?"":" vz");$("#pmc").innerHTML=(m?e(m.nome)+(m.ativo===false?" (inativo)":""):"Toque para escolher o mecânico")+"<span>›</span>"}
+function refCli(){refPc();const k=cli(SF.cli),p=pl($("#sp").value),c0=D.carros.find(x=>x.placa===p),cs=k?D.carros.filter(x=>x.clienteId===k.id):D.carros;
+ $("#pls").innerHTML=cs.map(x=>`<option value="${e(x.placa)}">${e(x.modelo)}`).join("");
+ if(k&&c0&&c0.clienteId!==k.id)$("#sp").value="";
+ if(k&&!$("#sp").value&&cs.length===1)$("#sp").value=cs[0].placa;
+ achaCarro()}
+function refCpk(){const k=cli(CF);$("#cpk").className="pk";$("#cpk").innerHTML=e(k.nome)+"<span>›</span>"}
+function buscar(o){BO=o;
+ $("#bs").innerHTML=`<div class="bh"><button class="btn sec" onclick="fbusca()">← Voltar</button><b>${o.titulo}</b></div><div style="padding:0 14px"><input id="bq" placeholder="Digite nome ou CPF" oninput="lbusca()" autocomplete="off"><button class="btn full" style="margin-top:10px" onclick="novoBusca()">+ Cadastrar novo</button></div><div id="br" style="padding:12px 14px calc(20px + env(safe-area-inset-bottom,0px))"></div>`;
+ $("#bs").style.display="block";lbusca();setTimeout(()=>$("#bq").focus(),60)}
+function lbusca(){const o=BO,q=$("#bq").value,n=nz(q).trim();
+ const L=(o.tipo==="cli"?D.clientes:D.mecs).filter(x=>(!o.ativos||x.ativo!==false)&&casa(x,q)).sort((a,b)=>a.nome.localeCompare(b.nome));
+ const t=o.todos&&!n?`<button class="item" onclick="pega('')"><b>${o.todos}</b></button>`:"";
+ $("#br").innerHTML=t+(L.length?L.map(x=>`<button class="item" onclick="pega('${x.id}')"><b>${e(x.nome)}</b>${x.ativo===false?" (inativo)":""}<br><span class="muted">${e(x.cpf||"sem CPF")} · ${e(x.tel||"sem telefone")}</span></button>`).join(""):`<p class="muted" style="text-align:center">Nenhum resultado. Use “Cadastrar novo”.</p>`)}
+function pega(id){fbusca();BO.ok(id)}
+function fbusca(){$("#bs").style.display="none"}
+function novoBusca(){CB=id=>{fbusca();BO.ok(id)};TOP=true;BO.tipo==="cli"?formCli():formMec()}
+async function exporta(){
+ const j=JSON.stringify({app:"controle-oficina",v:1,dados:D},null,1);
+ const ok=await salvaArq("backup-oficina-"+hoje()+".json",j);
+ if(!ok)$("#bk").innerHTML=`Copie o texto abaixo e guarde em um lugar seguro:<textarea rows="5" onfocus="this.select()">${e(j)}</textarea>`}
+function importa(f){
+ if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const o=JSON.parse(r.result),d=o.dados||o;if(!d.servicos||!d.clientes||!d.carros||!d.mecs)throw 0;
+  $("#bk").innerHTML=`<b>Isso substitui todos os dados atuais por ${d.clientes.length} clientes, ${d.carros.length} carros e ${d.servicos.length} serviços.</b><div class="acts" style="margin-top:8px"><button class="red" id="okimp">Substituir dados</button></div>`;
+  $("#okimp").onclick=()=>{D=norm(d);save();fechar();draw();toast("Backup importado")}}catch(x){$("#bk").textContent="Arquivo inválido."}};
+ r.readAsText(f)}
+function voltar(){if($("#bs").style.display==="block"){fbusca();return true}if($("#ov2").style.display==="flex"||$("#ov").style.display==="flex"){fechar();return true}if(V.tab!=="inicio"){go("inicio");return true}return false}
+draw();
+</script>
+</body>
+</html>

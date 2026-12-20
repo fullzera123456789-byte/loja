@@ -1,0 +1,44 @@
+name: Gerar APK Oficina
+
+on:
+  push:
+    branches: [apk-oficina]
+    paths-ignore: ['ControleOficina.apk']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Compilar
+        run: gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log; test ${PIPESTATUS[0]} -eq 0
+      - name: Guardar o APK no ramo
+        if: success()
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk ControleOficina.apk
+          rm -f build.log
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add ControleOficina.apk
+          git commit -m "APK gerado [skip ci]"
+          git push
+      - name: Guardar o erro no ramo
+        if: failure()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          tail -150 build.log > erro-build.txt
+          git add erro-build.txt
+          git commit -m "Erro do build [skip ci]"
+          git push
