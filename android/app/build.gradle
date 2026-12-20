@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+// A chave de assinatura vem do workflow (arquivo temporário, fora do repositório)
+def ks = System.getenv('LOJA_KEYSTORE')
+
+android {
+    namespace 'br.oficina.loja'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'br.oficina.loja'
+        minSdk 26
+        targetSdk 34
+        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+        versionName "1." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+    signingConfigs {
+        loja {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('LOJA_KEYSTORE_PASS')
+                keyAlias 'loja'
+                keyPassword System.getenv('LOJA_KEYSTORE_PASS')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks ? signingConfigs.loja : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
